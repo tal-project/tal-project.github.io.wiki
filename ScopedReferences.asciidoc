@@ -58,9 +58,9 @@ It is possible to encode lifetimes using rank-2 types. This approach is based of
 runST :: (forall s. ST s a) -> a
 ----
 
-And, after careful consideration, it must be noted that `STRef`s created inside this ST computation - since `STRef`s are created with the phantom type variable `s` attached - cannot exist inside whatever type `a` is inferred to be. This is because if `a` contains `s`, then `s` must either be concrete or quantified outside of the inner `forall`; but the computation in the inner `forall` must be valid for *all* `s`, irrelevant of `a`! Therefore, `a` cannot contain `s`, and `STRef`s created inside cannot escape, because they will without exception be parameterized with `s`.
+And, after careful consideration, it must be noted that any `STRef` created inside this ST computation - since `STRef`s are created with the phantom type variable `s` attached - cannot exist inside whatever type `a` is inferred to be. This is because if `a` contains `s`, then `s` must either be concrete or quantified outside of the inner `forall`; but the computation in the inner `forall` must be valid for *all* `s`, irrelevant of `a`! Therefore, `a` cannot contain `s`, and no `STRef` created inside can escape, because they will without exception be parameterized with `s`.
 
-Encoding references with rank-2 types might yield a system something like this:
+A system encoding references via rank-2 types might look something like this:
 
 [source,haskell]
 ----
