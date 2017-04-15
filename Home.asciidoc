@@ -1,0 +1,3 @@
+= Welcome to the TAL Project Wiki!
+
+This Wiki is intended to store resources which require otherwise lengthy explanations. In the case that any of these explanations become actually *useful*, then the intention is that this repository becomes an actual github.io site.
