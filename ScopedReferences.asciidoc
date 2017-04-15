@@ -19,7 +19,7 @@ One way to look at borrows is as a requirement over the graph of dependencies in
 
 In this program, each binding will be given its own "region" or "lifetime" - in Rust, for example, this represents two things: what scope some value is valid in, and also a rough approximation of where it lives in memory. In this case, we will denote the regions in which `x` and `y` live as `'x` and `'y`. In this block, `y` depends on `'x`; if we consider a graph of this dependency, we can tell that at the end of the `y` block that `x` is borrowed because `x` lives inside the region `'x`, and there exists an edge in the dependency graph from `'x` to `'y`. A variable is only unborrowed if there are no outgoing edges from its node in the dependency graph.
 
-Note that in this scheme, only values stored in a binding may be borrowed.
+Note that in this scheme, only values stored in a binding may be borrowed. It may also be noted that borrowchecking only succeeds here if the dependency graph is acyclic - this ignores additional complications caused by mutable borrows.
 
 == Fractional permissions
 
