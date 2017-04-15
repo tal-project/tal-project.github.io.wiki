@@ -71,7 +71,10 @@ borrow :: (forall s. Ref s a -> b) -> a -> (a, b)
 
 The `a` has to be re-returned due to potential linearity.
 
-Without using rank-2 types, this method boils down to making borrow-scopes explicit and then requiring that lifetime variables created *inside* the scope are not allowed to escape. That is, `borrow : (&'a T -> U) -> T -> U where U does not contain 'a`.
+Without using rank-2 types, this method boils down to making borrow-scopes explicit and then requiring that lifetime variables created *inside* the scope are not allowed to escape. That is, somewhere in the type system, whether as an axiom in the inference rules or as a primitive function, is a construct like this:
+----
+borrow : (&'a T -> U) -> T -> U where T and U do not contain 'a`.
+----
 
 == Partially ordered type systems
 
