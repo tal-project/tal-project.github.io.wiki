@@ -36,13 +36,13 @@ References, under this scheme, are fully linear - they must be used exactly once
 
 *Non-lexical*
 ----
-borrow : 'a T -> &'a [1] T
-unborrow : &'a [1] T -> 'a T
+borrow : T -> &'a [1] T where 'a is fresh
+unborrow : &'a [1] T -> T
 ----
 
 *Lexical*
 ----
-borrow : 'a T -> (&'a [1] T -> (&'a [1] T, 'b U)) -> 'b U
+borrow : T -> (&'a [1] T -> (&'a [1] T, U)) -> U
 ----
 
 Note that in either case, only a reference with a fraction of 1 may be consumed to reproduce the original value, and that the original value - thanks to linearity, assuming that it *is* linear - is never available when borrowed.
